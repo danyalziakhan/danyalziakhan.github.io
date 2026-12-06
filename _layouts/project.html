@@ -1,0 +1,30 @@
+---
+layout: default
+---
+<article class="project">
+  <header class="project-header">
+    {% if page.collection == "mods" %}
+    <p class="project-eyebrow"><a href="{{ "/mods/" | relative_url }}">&larr; Back to mods</a></p>
+    {% else %}
+    <p class="project-eyebrow"><a href="{{ "/work/" | relative_url }}">&larr; Back to work</a></p>
+    {% endif %}
+    <h1>{{ page.title }}</h1>
+    {% if page.summary %}<p class="project-summary">{{ page.summary }}</p>{% endif %}
+    {% if page.tools %}
+    <ul class="tag-list">
+      {% for tool in page.tools %}<li>{{ tool }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if page.repo or page.nexus %}
+    <p class="project-repo">
+      {% if page.nexus %}<a href="{{ page.nexus }}" target="_blank" rel="noopener">Download on Nexus Mods &rarr;</a>{% endif %}
+      {% if page.nexus and page.repo %}<span class="sep">&middot;</span>{% endif %}
+      {% if page.repo %}<a href="{{ page.repo }}" target="_blank" rel="noopener">Source on GitHub &rarr;</a>{% endif %}
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="project-body">
+    {{ content }}
+  </div>
+</article>

@@ -1,0 +1,106 @@
+# Mods listed on /mods/. Every repo here was checked to be public before linking.
+graphics:
+  - title: ACV Fidelity
+    featured: 1
+    teaser: Pushes Valhalla's level of detail, ambient occlusion, shadows and reflections past its highest settings from inside the game's own shaders.
+    game: Assassin's Creed Valhalla
+    nexus: https://www.nexusmods.com/assassinscreedvalhalla/mods/434
+    repo: https://github.com/danyalziakhan/acvfidelity
+    writeup: /mods/acv-fidelity/
+    summary: Pushes level of detail, ambient occlusion, indirect lighting, shadows and reflections past the game's highest settings by changing Valhalla's own shaders, not by layering effects over the finished frame.
+    tools: [C++, HLSL, Direct3D 12]
+
+  - title: ACV DLSS
+    featured: 2
+    teaser: Replaces Valhalla's TAA with NVIDIA DLSS from inside its own anti-aliasing pass, with Reflex and frame generation support.
+    game: Assassin's Creed Valhalla
+    nexus: https://www.nexusmods.com/assassinscreedvalhalla/mods/428
+    repo: https://github.com/danyalziakhan/acvdlss
+    writeup: /mods/acv-dlss/
+    summary: Replaces the game's TAA with NVIDIA DLSS from inside its own anti-aliasing pass and adds NVIDIA Reflex. Frame generation works on top of it through OptiScaler.
+    tools: [C++, DLSS SDK, Reflex]
+
+  - title: Aegean Light
+    featured: 3
+    teaser: Recovers the shadow and sky detail Odyssey's SDR tone mapping loses, using a perceptual HDR shader I wrote.
+    game: Assassin's Creed Odyssey
+    nexus: https://www.nexusmods.com/assassinscreedodyssey/mods/470
+    repo: https://github.com/danyalziakhan/dz-shaders
+    repo_label: Shader source
+    summary: Recovers the shadow and sky detail Odyssey's SDR tone mapping loses, using PHDRPlus, a perceptual HDR shader I wrote. A second version starts from the game's real HDR output through HDR Bridge.
+    tools: [HLSL, ReShade]
+
+  - title: Shamal Gold
+    game: Assassin's Creed Mirage
+    nexus: https://www.nexusmods.com/assassinscreedmirage/mods/249
+    repo: https://github.com/danyalziakhan/dz-shaders
+    repo_label: Shader source
+    summary: A PHDRPlus preset that keeps the texture of brick and plaster in full sun and the detail in shaded alleys, with no heavy grade. The dusty haze that gives Baghdad its distance is left mostly alone.
+    tools: [HLSL, ReShade]
+
+  - title: Nile Bloom
+    game: Assassin's Creed Origins
+    nexus: https://www.nexusmods.com/assassinscreedorigins/mods/350
+    repo: https://github.com/danyalziakhan/dz-shaders
+    repo_label: Shader source
+    summary: A PHDRPlus preset for Origins. Sandstone keeps its texture in full sun, temple interiors hold their detail, and at night a brazier stays separate from the wall behind it.
+    tools: [HLSL, ReShade]
+
+  - title: HDR Bridge
+    featured: 4
+    teaser: Lets a game turn on its HDR output on a plain SDR monitor, then tone maps the frame back to SDR with a curve you can tune.
+    game: Any DirectX 11 or 12 game
+    nexus: https://www.nexusmods.com/site/mods/2409
+    repo: https://github.com/danyalziakhan/hdrbridge
+    summary: Lets a game switch on its HDR output on a plain SDR monitor by answering its display queries through DXGI, Windows display configuration and NVAPI, then tone maps the HDR frame with the BT.2390 roll-off.
+    tools: [C++, DXGI, NVAPI]
+
+  - title: HUD Mask
+    game: Any DirectX 11 or 12 game
+    nexus: https://www.nexusmods.com/site/mods/2380
+    repo: https://github.com/danyalziakhan/hudmask
+    summary: Finds a game's HUD by the hashes of its pixel shaders and hands it to ReShade effects as a texture, so they can leave the HUD out. Comes with an in-game finder for building a game's shader list.
+    tools: [C++, ReShade API]
+
+quality_of_life:
+  - title: Adjustable FOV
+    game: The Witcher 3
+    nexus: https://www.nexusmods.com/witcher3/mods/11243
+    repo: https://github.com/danyalziakhan/Adjustable-FOV
+    summary: Adds the field of view slider the game never had, from -25 to +60, as an offset on top of every camera state, including combat, aiming, riding and the sprint widening. The Remastered version is one new script, so it never needs Script Merger.
+    tools: [WitcherScript]
+
+  - title: HUD Scaling Fix
+    game: The Witcher 3
+    nexus: https://www.nexusmods.com/witcher3/mods/11234
+    repo: https://github.com/danyalziakhan/HUD-Scaling-Fix
+    summary: Stretches the HUD to the edges of ultrawide and other non 16:9 screens, with presets calculated from the aspect ratio. Subtitles and dialogue, which had no anchor at all, now move with it.
+    tools: [WitcherScript]
+
+  - title: Gamma Reset
+    game: The Witcher 3
+    nexus: https://www.nexusmods.com/witcher3/mods/13356
+    repo: https://github.com/danyalziakhan/Gamma-Reset
+    summary: Adds the missing Reset to Default button to the Remastered gamma screen by patching the game's Flash menu file. Variants show the slider's value or hide the test image so you judge gamma on the real scene.
+    tools: [Flash, Python]
+
+  - title: Gamma Controls
+    game: Cyberpunk 2077
+    nexus: https://www.nexusmods.com/cyberpunk2077/mods/13016
+    repo: https://github.com/danyalziakhan/GammaControls
+    summary: Adjusts gamma from hotkeys or sliders and saves values as presets, for tuning the picture under lighting mods. It can switch back to the default gamma in menus, photo mode, loading screens and popups, each one configurable.
+    tools: [Lua, Cyber Engine Tweaks]
+
+  - title: LUT Histogram Min Max Adjustment
+    game: Cyberpunk 2077
+    nexus: https://www.nexusmods.com/cyberpunk2077/mods/13164
+    repo: https://github.com/danyalziakhan/LUTHistogramMinMax
+    summary: Exposes the minimum and maximum of the game's color LUT in an in-game panel, to pull back blown out neon and bloom or lift crushed blacks, with presets. It pairs with Gamma Controls.
+    tools: [Lua, Cyber Engine Tweaks]
+
+  - title: Behavioral Imprint-synced Faceplate Customization
+    game: Cyberpunk 2077
+    nexus: https://www.nexusmods.com/cyberpunk2077/mods/13288
+    repo: https://github.com/danyalziakhan/MaskCWCustomization
+    summary: Makes the faceplate cyberware worth using by cutting its 1500 second cooldown, with every value adjustable from the game's Mods menu.
+    tools: [Lua, redscript]
